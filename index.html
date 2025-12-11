@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabana NUME | Refugiu de Lux în Munți</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-dark: #0D1F17;
+            --forest-deep: #1A3028;
+            --forest-mid: #2A4A3D;
+            --moss: #3D5A4C;
+            --sage: #687D70;
+            --mist: #B8C5BE;
+            --ivory: #F8F6F3;
+            --gold: #C9A961;
+            --copper: #A67C52;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--forest-dark);
+            color: var(--ivory);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            background: rgba(13, 31, 23, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 6%;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--mist);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, var(--forest-dark) 0%, var(--forest-deep) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 30% 40%, rgba(201, 169, 97, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(58, 90, 76, 0.1) 0%, transparent 50%);
+            animation: breathe 8s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 9vw, 8rem);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            margin-bottom: 2rem;
+            line-height: 1;
+            color: var(--ivory);
+            opacity: 0;
+            animation: slideUp 1.2s ease-out 0.5s forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--mist);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.8s forwards;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: transparent;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border: 1px solid var(--gold);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+            cursor: pointer;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .cta-primary:hover::before {
+            left: 0;
+        }
+
+        .cta-primary:hover {
+            color: var(--forest-dark);
+            transform: translateY(-2px);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { 
+                opacity: 0.3;
+                height: 60px;
+            }
+            50% { 
+                opacity: 1;
+                height: 80px;
+            }
+        }
+
+        /* Section Styles */
+        section {
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            padding: 0 2rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 400;
+            color: var(--ivory);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.05rem;
+            color: var(--mist);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 6rem 0 10rem 0;
+            background: var(--forest-deep);
+        }
+
+        .gallery-main {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 6%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--forest-mid);
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(13, 31, 23, 0.8));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--ivory);
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, var(--moss) 0%, transparent 70%);
+            opacity: 0.3;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 10rem 6%;
+            background: var(--forest-dark);
+        }
+
+        .experience-grid {
+            max-width: 1400px;
+            margin: 5rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .experience-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--forest-deep) 0%, var(--forest-mid) 100%);
+            border: 1px solid rgba(201, 169, 97, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .experience-card:hover::before {
+            left: 100%;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(201, 169, 97, 0.3);
+        }
+
+        .experience-number {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            opacity: 0.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--ivory);
+            font-weight: 500;
+        }
+
+        .experience-card p {
+            color: var(--sage);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 10rem 6%;
+            background: var(--forest-deep);
+        }
+
+        .features-container {
+            max-width: 1600px;
+            margin: 5rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6rem;
+        }
+
+        .feature-block {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .feature-block:hover {
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .feature-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--ivory);
+            font-weight: 500;
+        }
+
+        .feature-content p {
+            color: var(--sage);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 10rem 6%;
+            background: var(--forest-dark);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 5rem auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-item-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sage);
+            font-weight: 400;
+        }
+
+        .contact-item-value {
+            font-size: 1.1rem;
+            color: var(--ivory);
+            font-weight: 300;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sage);
+            font-weight: 400;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: transparent;
+            border: 1px solid rgba(104, 125, 112, 0.3);
+            padding: 1rem 1.5rem;
+            color: var(--ivory);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 6%;
+            background: var(--forest-dark);
+            border-top: 1px solid rgba(201, 169, 97, 0.1);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--sage);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-grid {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <a href="#" class="logo">NUME</a>
+        <ul class="nav-links">
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#experienta">Experiență</a></li>
+            <li><a href="#facilitati">Facilități</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Refugiu de Lux</p>
+            <h1>Cabana NUME</h1>
+            <p class="hero-description">
+                O experiență autentică de munte unde eleganța modernă întâlnește natura sălbatică. 
+                Descoperiți liniștea absolută în inima pădurii.
+            </p>
+            <a href="#contact" class="cta-primary">Rezervă Sejur</a>
+        </div>
+        <div class="scroll-hint"></div>
+    </section>
+
+    <section class="gallery" id="galerie">
+        <div class="section-header">
+            <p class="section-label">Explorează</p>
+            <h2 class="section-title">Spațiile Noastre</h2>
+            <p class="section-description">
+                Fiecare colț al cabanei a fost conceput cu atenție la detalii, 
+                combinând confortul luxos cu frumusețea naturală a împrejurimilor
+            </p>
+        </div>
+
+        <div class="gallery-main">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <span class="gallery-label">Vedere Exterioară</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Living Principal</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Suite Master</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Bucătărie Modernă</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Baie de Lux</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Terasă Panoramică</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Șemineu din Piatră</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Dormitor Oaspeți</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Spațiu Relaxare</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Vedere Pădure</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Dining Area</span>
+                </div>
+                <div class="gallery-item">
+                    <span class="gallery-label">Priveliște Munți</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experienta">
+        <div class="section-header">
+            <p class="section-label">Experiența</p>
+            <h2 class="section-title">De Ce Noi</h2>
+            <p class="section-description">
+                Mai mult decât o cabană, oferim o experiență completă de reconectare cu natura și cu tine însuți
+            </p>
+        </div>
+
+        <div class="experience-grid">
+            <div class="experience-card">
+                <div class="experience-number">01</div>
+                <h3>Izolare Perfectă</h3>
+                <p>Situată la marginea pădurii virgine, departe de agitația urbană, cabana oferă liniștea absolută pe care o cauți.</p>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-number">02</div>
+                <h3>Design Contemporan</h3>
+                <p>Arhitectură modernă ce respectă și celebrează mediul natural înconjurător, cu finisaje premium și atenție la detalii.</p>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-number">03</div>
+                <h3>Confort Superior</h3>
+                <p>Toate facilitățile necesare pentru un sejur memorabil, de la lenjerie de pat premium până la echipamente de bucătărie profesionale.</p>
+            </div>
+
+            <div class="experience-card">
+                <div class="experience-number">04</div>
+                <h3>Natură Pristină</h3>
+                <p>Acces direct la trasee montane spectaculoase, peisaje de vis și o experiență autentică în inima Carpaților.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="facilitati">
+        <div class="section-header">
+            <p class="section-label">Facilități</p>
+            <h2 class="section-title">Confort & Eleganță</h2>
+            <p class="section-description">
+                Echipamente moderne și servicii premium pentru un sejur perfect
+            </p>
+        </div>
+
+        <div class="features-container">
+            <div class="feature-block">
+                <div class="feature-icon"></div>
+                <div class="feature-content">
+                    <h3>Șemineu din Piatră</h3>
+                    <p>Șemineu central masiv din piatră naturală, punct focal al livingului, perfect pentru serile răcoroase.</p>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-icon"></div>
+                <div class="feature-content">
+                    <h3>Bucătărie Echipată</h3>
+                    <p>Electrocasnice premium, ustensile profesionale și tot ce ai nevoie pentru a găti preparate rafinate.</p>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-icon"></div>
+                <div class="feature-content">
+                    <h3>Suite-uri Luxoase</h3>
+                    <p>Dormitoare spațioase cu paturi king-size, lenjerie premium și vedere panoramică asupra pădurii.</p>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-icon"></div>
+                <div class="feature-content">
+                    <h3>Băi Moderne</h3>
+                    <p>Dus cu efect de ploaie, căzi independente și produse cosmetice de lux pentru o experiență spa.</p>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-icon"></div>
+                <div class="feature-content">
+                    <h3>Terasă Panoramică</h3>
+                    <p>Terasă extinsă cu mobilier de exterior premium și privelișți spectaculoase asupra văii.</p>
+                </div>
+            </div>
+
+            <div class="feature-block">
+                <div class="feature-icon"></div>
+                <div class="feature-content">
+                    <h3>Conectivitate</h3>
+                    <p>Internet de mare viteza și sistem audio premium pentru cei care au nevoie să rămână conectați.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">Rezervă Sejurul Tău</h2>
+            <p class="section-description">
+                Suntem aici pentru a răspunde întrebărilor tale și pentru a-ți rezerva experiența perfectă
+            </p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informații Contact</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-item-label">Telefon</span>
+                        <span class="contact-item-value">Disponibil la cerere</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-label">Email</span>
+                        <span class="contact-item-value">info@cabana.ro</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-label">Adresă</span>
+                        <span class="contact-item-value">Munții Carpați, România</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-label">Program Rezervări</span>
+                        <span class="contact-item-value">Luni - Duminică, 09:00 - 20:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div class="form-group">
+                    <label>Numele Tău</label>
+                    <input type="text" placeholder="Introdu numele">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="adresa@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Mesaj</label>
+                    <textarea placeholder="Cum te putem ajuta?"></textarea>
+                </div>
+                <a href="#" class="cta-primary">Trimite Mesaj</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Cabana NUME. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.experience-card, .feature-block, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
